@@ -1,0 +1,385 @@
+/* =============================================
+   THEME TOKENS — change these, everything updates
+   ============================================= */
+:root {
+  --theme-bg:          #0d0d1a;   /* main background */
+  --theme-bg-card:     #13132a;   /* card / elevated surface */
+  --theme-bg-code:     #0a0a15;   /* code block background */
+
+  --theme-primary:     #7c6af7;   /* main accent — purple */
+  --theme-secondary:   #4EC5D4;   /* secondary accent — teal */
+  --theme-accent:      #f472b6;   /* highlight — pink */
+
+  --theme-text:        #e2e8f0;   /* body text */
+  --theme-text-muted:  #64748b;   /* secondary / caption text */
+  --theme-border:      rgba(255,255,255,0.08);
+
+  --theme-font-sans:   'Inter', sans-serif;
+  --theme-font-mono:   'Fira Code', monospace;
+  --theme-radius:      12px;
+}
+
+/* =============================================
+   BASE — applied to every slide
+   ============================================= */
+.slidev-layout {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--theme-font-sans);
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--theme-text-muted);
+}
+
+a {
+  color: var(--theme-secondary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  background: var(--theme-bg-code);
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  font-family: var(--theme-font-mono);
+  font-size: 0.85em;
+  color: var(--theme-secondary);
+}
+
+pre {
+  background: var(--theme-bg-code) !important;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius);
+}
+
+/* =============================================
+   UTILITY CLASSES — use these in your slides
+   ============================================= */
+.card {
+  background: var(--theme-bg-card);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-radius);
+  padding: 1.5rem;
+}
+
+.accent { color: var(--theme-primary); }
+.teal   { color: var(--theme-secondary); }
+.pink   { color: var(--theme-accent); }
+.muted  { color: var(--theme-text-muted); }
+
+/* =============================================
+   TABLE STYLES — global, scoped to table layouts
+   :deep() is unreliable for markdown tables in
+   Slidev — these global rules are the correct fix
+   ============================================= */
+
+/* ── Shared base for all table layouts ── */
+.layout-table-data table,
+.layout-table-compare table,
+.layout-table-metrics table,
+.layout-table-checklist table,
+.layout-table-alerts table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--theme-font-sans);
+}
+
+/* ── DATA TABLE ── */
+.layout-table-data thead tr {
+  background: #7c6af7;
+}
+.layout-table-data thead th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  border-right: 1px solid rgba(255,255,255,0.2);
+  border-bottom: none;
+}
+.layout-table-data thead th:last-child {
+  border-right: none;
+  text-align: right;
+}
+.layout-table-data tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.15s;
+}
+.layout-table-data tbody tr:last-child { border-bottom: none; }
+.layout-table-data tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+}
+.layout-table-data tbody tr:hover {
+  background: rgba(124,106,247,0.12);
+}
+.layout-table-data tbody td {
+  padding: 1rem 1.5rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  vertical-align: middle;
+}
+.layout-table-data tbody td:first-child {
+  font-weight: 600;
+  color: rgba(255,255,255,0.97);
+}
+.layout-table-data tbody td:last-child {
+  border-right: none;
+  text-align: right;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.55);
+}
+
+/* ── COMPARE TABLE ── */
+.layout-table-compare thead tr {
+  background: rgba(255,255,255,0.04);
+  border-bottom: 2px solid #7c6af7;
+}
+.layout-table-compare thead th {
+  padding: 1rem 1.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  border-bottom: none;
+}
+.layout-table-compare thead th:first-child {
+  text-align: left;
+  color: rgba(255,255,255,0.7);
+}
+.layout-table-compare thead th:last-child { border-right: none; }
+.layout-table-compare tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.15s;
+}
+.layout-table-compare tbody tr:last-child { border-bottom: none; }
+.layout-table-compare tbody tr:nth-child(even) { background: rgba(255,255,255,0.025); }
+.layout-table-compare tbody tr:hover { background: rgba(124,106,247,0.08); }
+.layout-table-compare tbody td {
+  padding: 0.95rem 1.25rem;
+  font-size: 1rem;
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  vertical-align: middle;
+}
+.layout-table-compare tbody td:first-child {
+  text-align: left;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  padding-left: 1.5rem;
+}
+.layout-table-compare tbody td:last-child { border-right: none; }
+
+/* ── METRICS TABLE ── */
+.layout-table-metrics thead tr {
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.layout-table-metrics thead th {
+  padding: 0.9rem 1.5rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  border-bottom: none;
+}
+.layout-table-metrics thead th:last-child { border-right: none; }
+.layout-table-metrics tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.15s;
+}
+.layout-table-metrics tbody tr:last-child { border-bottom: none; }
+.layout-table-metrics tbody tr:hover { background: rgba(255,255,255,0.03); }
+.layout-table-metrics tbody td {
+  padding: 0.95rem 1.5rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.78);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  vertical-align: middle;
+}
+.layout-table-metrics tbody td:first-child {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.93);
+}
+.layout-table-metrics tbody td:nth-child(2) {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: 'Fira Code', monospace;
+  color: #fff;
+}
+.layout-table-metrics tbody td:last-child { border-right: none; }
+.layout-table-metrics .up   { color: #4ade80; font-weight: 600; }
+.layout-table-metrics .down { color: #f87171; font-weight: 600; }
+.layout-table-metrics .flat { color: rgba(255,255,255,0.35); }
+.layout-table-metrics .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.layout-table-metrics .badge-green  { background: rgba(74,222,128,0.14); color: #4ade80; }
+.layout-table-metrics .badge-yellow { background: rgba(251,191,36,0.14);  color: #fbbf24; }
+.layout-table-metrics .badge-red    { background: rgba(248,113,113,0.14); color: #f87171; }
+.layout-table-metrics .badge-blue   { background: rgba(96,165,250,0.14);  color: #60a5fa; }
+
+/* ── CHECKLIST TABLE ── */
+.layout-table-checklist thead tr {
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.layout-table-checklist thead th {
+  padding: 0.9rem 1.75rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  border-bottom: none;
+}
+.layout-table-checklist thead th:last-child {
+  border-right: none;
+  text-align: center;
+}
+.layout-table-checklist tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.15s;
+}
+.layout-table-checklist tbody tr:last-child { border-bottom: none; }
+.layout-table-checklist tbody tr:hover  { background: rgba(255,255,255,0.025); }
+.layout-table-checklist tbody tr.done   { background: rgba(74,222,128,0.05); }
+.layout-table-checklist tbody tr.block  { background: rgba(248,113,113,0.06); }
+.layout-table-checklist tbody tr.skip   { opacity: 0.4; }
+.layout-table-checklist tbody td {
+  padding: 0.95rem 1.75rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.82);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  vertical-align: middle;
+}
+.layout-table-checklist tbody td:first-child {
+  font-weight: 500;
+  color: rgba(255,255,255,0.93);
+}
+.layout-table-checklist tbody td:nth-child(2) {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  font-family: 'Fira Code', monospace;
+}
+.layout-table-checklist tbody td:last-child {
+  border-right: none;
+  text-align: center;
+  font-size: 1.3rem;
+}
+.layout-table-checklist .tick  { color: #4ade80; }
+.layout-table-checklist .cross { color: #f87171; }
+.layout-table-checklist .dash  { color: rgba(255,255,255,0.22); }
+.layout-table-checklist .spin  { color: #fbbf24; }
+
+/* ── ALERTS TABLE ── */
+.layout-table-alerts thead tr {
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.layout-table-alerts thead th {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  text-align: left;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  border-bottom: none;
+}
+.layout-table-alerts thead th:last-child { border-right: none; }
+.layout-table-alerts tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-left: 4px solid transparent;
+  transition: background 0.15s;
+}
+.layout-table-alerts tbody tr:last-child { border-bottom: none; }
+.layout-table-alerts tbody tr:hover  { background: rgba(255,255,255,0.03); }
+.layout-table-alerts tbody tr.crit   { border-left-color: #f87171; background: rgba(248,113,113,0.06); }
+.layout-table-alerts tbody tr.warn   { border-left-color: #fbbf24; background: rgba(251,191,36,0.04); }
+.layout-table-alerts tbody tr.info   { border-left-color: #60a5fa; }
+.layout-table-alerts tbody tr.ok     { border-left-color: #4ade80; }
+.layout-table-alerts tbody td {
+  padding: 1rem 1.25rem;
+  font-size: 0.86rem;
+  color: rgba(255,255,255,0.75);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  vertical-align: middle;
+}
+.layout-table-alerts tbody td:first-child { text-align: center; }
+.layout-table-alerts tbody td:nth-child(2) {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.96);
+}
+.layout-table-alerts tbody td:nth-child(3) {
+  color: rgba(255,255,255,0.52);
+  font-size: 0.81rem;
+}
+.layout-table-alerts tbody td:last-child {
+  border-right: none;
+  text-align: right;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.73rem;
+  color: rgba(255,255,255,0.32);
+}
+.layout-table-alerts .sev {
+  display: inline-block;
+  padding: 0.24rem 0.58rem;
+  border-radius: 5px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.layout-table-alerts .sev-crit { background: rgba(248,113,113,0.2); color: #f87171; }
+.layout-table-alerts .sev-warn { background: rgba(251,191,36,0.2);  color: #fbbf24; }
+.layout-table-alerts .sev-info { background: rgba(96,165,250,0.2);  color: #60a5fa; }
+.layout-table-alerts .sev-ok   { background: rgba(74,222,128,0.2);  color: #4ade80; }

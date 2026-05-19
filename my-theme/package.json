@@ -1,0 +1,8 @@
+{
+  "name": "slidev-theme-mine",
+  "version": "0.1.0",
+  "keywords": ["slidev-theme"],
+  "engines": {
+    "slidev": ">=0.48.0"
+  }
+}
